@@ -1,0 +1,29 @@
+# Secrets - never commit
+.env
+*.env
+*.pfx
+*.pem
+
+# Claude Code local session settings - not shared config
+.claude/
+
+# Unexplained leftover artifact folder - not part of the project
+on-premises data gateway installer/
+
+# Large/binary source artifacts - too large for git, not the source of truth
+*.bak
+HR data files/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Office lock files
+~$*.xlsx
+~$*.docx
