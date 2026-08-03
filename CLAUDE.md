@@ -41,6 +41,25 @@ EDW design (T-SQL staging -> EDW star schema -> SSAS -> Tableau/Power BI).
   All HR CSVs and the OLTP Sales/Purchase dates already span 2017 through ~2026-12-31/2027 - no date
   shifting is needed for demo freshness.
 
+## Fabric/Azure/GitHub environment (Phase 2 complete)
+
+- Fabric workspace `Tesca Analytics` (id `3b611871-73f7-4f53-9f86-ff01a7469f86`) on the Fabric Trial
+  capacity (SKU FTL64) - Premium Per User capacity was available too but doesn't support the full
+  Fabric engineering experience (Lakehouse/Warehouse/pipelines), so Trial was used instead.
+- Entra ID app/service principal `Tesca-Fabric-Automation` (client ID `346722e7-60cc-42b6-ba84-bc779fc8e996`,
+  tenant `9b73572f-1f7e-4a03-8e15-3833db416f0c`), added as Contributor on the workspace. The
+  "Service principals can use Fabric APIs" tenant setting is enabled, so this SP can authenticate on
+  its own (client credentials flow) - delegated user auth (`az login`) also still works as a fallback.
+- On-premises Data Gateway registered as `Dee` (standard/OnPremises mode, id
+  `de04b6cb-5297-4211-87a7-adcca83366ff`) - this is the one to use for Fabric pipeline connections to
+  `Tesca_ProjOLTP`. A second gateway (`OnPremisesPersonal` mode) also exists on this tenant but is not
+  usable for Fabric Data Pipelines - don't use it.
+- GitHub repo `https://github.com/Danielfalana/tesca-fabric-medallion` (private), connected to the
+  Fabric workspace's Git integration on branch `main`. Local git remote uses a fine-grained PAT scoped
+  to this repo's Contents (read/write), stored in `.git/config`, expires 2026-09-02 - regenerate and
+  reconnect (both local git remote and Fabric Git integration) before then.
+- All of the above IDs/secrets are in `.env` (git-ignored) - see `.env.example` for the key names.
+
 ## Rules
 
 - Never write passwords, connection strings, tenant IDs, or client secrets into any file in this repo.
