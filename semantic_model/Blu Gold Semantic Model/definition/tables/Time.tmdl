@@ -1,0 +1,28 @@
+table Time
+	lineageTag: 47128eea-d0d5-4403-86b8-9acef626f24f
+
+	column TimeKey
+		dataType: int64
+		isHidden
+		sourceColumn: TimeKey
+		summarizeBy: none
+		lineageTag: 8f7911a8-b6bb-42aa-8550-4e7920cf5136
+
+	column Hour
+		dataType: int64
+		sourceColumn: Hour
+		summarizeBy: none
+		lineageTag: c63db8d1-5529-42a7-bb17-cc8dd4d34df3
+
+	column 'Period Of Day'
+		dataType: string
+		sourceColumn: PeriodOfDay
+		summarizeBy: none
+		lineageTag: c275cb2f-8a20-4db6-a83f-a2bde5ddac62
+
+	partition Time = entity
+		mode: directLake
+		source
+			entityName: Time
+			schemaName: Dim
+			expressionSource: DirectLakeSource

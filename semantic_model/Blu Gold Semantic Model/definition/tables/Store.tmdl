@@ -1,0 +1,47 @@
+table Store
+	lineageTag: c9828716-3da5-4331-9462-a548338d81e1
+
+	column StoreSK
+		dataType: int64
+		isHidden
+		sourceColumn: StoreSK
+		summarizeBy: none
+		lineageTag: f9a4e269-9746-4d35-8c07-8656f86e34e5
+
+	column StoreID
+		dataType: int64
+		isHidden
+		sourceColumn: StoreID
+		summarizeBy: none
+		lineageTag: 652e8276-032d-4981-ab43-08f6d7231861
+
+	column 'Store Name'
+		dataType: string
+		sourceColumn: StoreName
+		summarizeBy: none
+		lineageTag: 7804b4d5-b4d8-468a-9dd4-7027819e670e
+
+	column 'Street Address'
+		dataType: string
+		sourceColumn: StreetAddress
+		summarizeBy: none
+		lineageTag: 4ea85f4d-8885-4489-9f66-548ab109e04b
+
+	column City
+		dataType: string
+		sourceColumn: CityName
+		summarizeBy: none
+		lineageTag: 25ee9fa6-76a7-430f-bcc2-c0d27e30a8a5
+
+	column State
+		dataType: string
+		sourceColumn: State
+		summarizeBy: none
+		lineageTag: 546862ed-910c-4e01-9150-caf0bff7d1db
+
+	partition Store = entity
+		mode: directLake
+		source
+			entityName: Store
+			schemaName: Dim
+			expressionSource: DirectLakeSource

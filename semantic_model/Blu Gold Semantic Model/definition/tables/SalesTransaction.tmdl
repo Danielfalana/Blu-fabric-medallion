@@ -1,0 +1,190 @@
+table 'Sales Transaction'
+	lineageTag: 9dd1554f-1df5-42e8-bd21-2cb936e4e335
+
+	measure 'Total Sales Quantity' = SUM('Sales Transaction'[Quantity])
+		formatString: #,##0
+		lineageTag: 8138f6ba-acae-4d5e-a19f-9c02e397e8c8
+
+	measure 'Total Sales Revenue' = SUM('Sales Transaction'[Line Amount])
+		formatString: $#,##0.00
+		lineageTag: 4d359d2a-900b-4f6e-af22-1fad47bc8c3f
+
+	measure 'Total Sales Tax' = SUM('Sales Transaction'[Tax Amount])
+		formatString: $#,##0.00
+		lineageTag: 3d201fcd-be06-40c6-bc30-a6f5084ee92f
+
+	measure 'Total Sales Discount' = SUM('Sales Transaction'[Line Discount Amount])
+		formatString: $#,##0.00
+		lineageTag: 07cf1289-d69a-4574-86d1-588d1c20fd2b
+
+	measure 'Sales Transaction Count' = DISTINCTCOUNT('Sales Transaction'[TransactionID])
+		formatString: #,##0
+		lineageTag: e82cdc09-b015-4a22-be49-bcf972b3c615
+
+	measure 'Sales With Promotion' = CALCULATE([Total Sales Revenue], 'Sales Transaction'[PromotionSK] <> -1)
+		formatString: $#,##0.00
+		lineageTag: 8e263235-e9e2-4015-a5a2-36f1bb0ab1b6
+
+	measure 'Avg Products Per Basket' = AVERAGEX(VALUES('Sales Transaction'[TransactionID]), CALCULATE(DISTINCTCOUNT('Sales Transaction'[ProductSK])))
+		formatString: 0.00
+		lineageTag: fa5d07e7-20a1-4098-a71e-14d04dce4765
+
+	measure 'Total Revenue' = [Total Sales Revenue]
+		formatString: $#,##0.00
+		lineageTag: 83f65d6a-8dcc-48fa-9a9e-3450475067f7
+
+	measure 'Marginal Revenue' = [Total Sales Revenue] - [Total Sales Discount] - [Total Sales Tax]
+		formatString: $#,##0.00
+		lineageTag: 6ed672aa-c571-48ef-941b-fbb3b9920b41
+
+	measure 'Gross Profit' = [Marginal Revenue] - [Marginal Production Cost]
+		formatString: $#,##0.00
+		lineageTag: e799ad3c-103f-4cd9-9515-be9ad6c154f4
+
+	measure 'Profit Margin %' = DIVIDE([Gross Profit], [Marginal Revenue])
+		formatString: 0.00%
+		lineageTag: 39223a49-b7b3-4858-93f3-bfef74bd380f
+
+	measure 'Revenue YoY' = [Total Sales Revenue] - CALCULATE([Total Sales Revenue], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: $#,##0.00
+		lineageTag: 788f2e6d-1f07-4808-9d14-61c78862f26b
+
+	measure 'Revenue QoQ' = [Total Sales Revenue] - CALCULATE([Total Sales Revenue], DATEADD('Date'[Date], -1, QUARTER))
+		formatString: $#,##0.00
+		lineageTag: 57ad50a7-c1b9-46e0-b120-601ac18dad87
+
+	measure 'Revenue MoM' = [Total Sales Revenue] - CALCULATE([Total Sales Revenue], DATEADD('Date'[Date], -1, MONTH))
+		formatString: $#,##0.00
+		lineageTag: 65df7e09-db52-4462-bc7e-62a85803d9b5
+
+	column TransactionID
+		dataType: int64
+		isHidden
+		sourceColumn: TransactionID
+		summarizeBy: none
+		lineageTag: 7aef8e1d-8b6c-4ca9-9c96-c8522afb7990
+
+	column TransactionNO
+		dataType: string
+		isHidden
+		sourceColumn: TransactionNO
+		summarizeBy: none
+		lineageTag: aa775643-816c-47ee-8f9f-25fe30bf28a4
+
+	column TransactionDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: TransactionDateSK
+		summarizeBy: none
+		lineageTag: 198d46b7-85d4-49db-9e06-4ee8e7cb8523
+
+	column TransactionHourSK
+		dataType: int64
+		isHidden
+		sourceColumn: TransactionHourSK
+		summarizeBy: none
+		lineageTag: 9379c2c8-7264-47d1-b13e-67d0a597a537
+
+	column OrderDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: OrderDateSK
+		summarizeBy: none
+		lineageTag: d5a05bf9-b558-4d8d-9c33-bd50e988b47c
+
+	column OrderHourSK
+		dataType: int64
+		isHidden
+		sourceColumn: OrderHourSK
+		summarizeBy: none
+		lineageTag: d992b765-d412-406e-9262-25fe3c8ceb3b
+
+	column DeliveryDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: DeliveryDateSK
+		summarizeBy: none
+		lineageTag: 1d6334aa-2463-4370-9eb7-496b7bdda1a6
+
+	column DeliveryHourSK
+		dataType: int64
+		isHidden
+		sourceColumn: DeliveryHourSK
+		summarizeBy: none
+		lineageTag: 10713df2-18c9-4656-b790-28e15a76072d
+
+	column ChannelSK
+		dataType: int64
+		isHidden
+		sourceColumn: ChannelSK
+		summarizeBy: none
+		lineageTag: bcb47f7f-e337-4e12-875c-d432c7548c3a
+
+	column CustomerSK
+		dataType: int64
+		isHidden
+		sourceColumn: CustomerSK
+		summarizeBy: none
+		lineageTag: 83ed4c60-6a78-4089-8a41-64fe02383a05
+
+	column EmployeeSK
+		dataType: int64
+		isHidden
+		sourceColumn: EmployeeSK
+		summarizeBy: none
+		lineageTag: 6e8e6c99-7b3e-4c35-8c5a-d494e53b409a
+
+	column ProductSK
+		dataType: int64
+		isHidden
+		sourceColumn: ProductSK
+		summarizeBy: none
+		lineageTag: eed7263a-f568-4a68-bdd9-1651b25eea77
+
+	column StoreSK
+		dataType: int64
+		isHidden
+		sourceColumn: StoreSK
+		summarizeBy: none
+		lineageTag: 64c19e13-b515-4345-b93e-d88ea2269e54
+
+	column PromotionSK
+		dataType: int64
+		isHidden
+		sourceColumn: PromotionSK
+		summarizeBy: none
+		lineageTag: d2078214-802e-4a81-a5a2-7d4d5ed0e88a
+
+	column Quantity
+		dataType: int64
+		sourceColumn: Quantity
+		summarizeBy: none
+		lineageTag: 76adb364-b034-4fc8-adee-33beb6b5688f
+
+	column 'Tax Amount'
+		dataType: double
+		sourceColumn: TaxAmount
+		summarizeBy: none
+		formatString: $#,##0.00
+		lineageTag: 112e29b9-dc8e-4af4-aa92-695e0cbc8f2a
+
+	column 'Line Amount'
+		dataType: double
+		sourceColumn: LineAmount
+		summarizeBy: none
+		formatString: $#,##0.00
+		lineageTag: 0e2df843-1347-44b9-b0f6-2ca0dc1ee255
+
+	column 'Line Discount Amount'
+		dataType: double
+		sourceColumn: LineDiscountAmount
+		summarizeBy: none
+		formatString: $#,##0.00
+		lineageTag: 5a2a8e33-f8ac-4b1c-a46c-af7a5fe1dce0
+
+	partition 'Sales Transaction' = entity
+		mode: directLake
+		source
+			entityName: SalesTransaction
+			schemaName: Fact
+			expressionSource: DirectLakeSource

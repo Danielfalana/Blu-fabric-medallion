@@ -1,0 +1,195 @@
+relationship 6f14a524-ed4c-479d-889a-9944985fd27a
+	fromColumn: 'Sales Transaction'.TransactionDateSK
+	toColumn: Date.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship b527fa66-8662-423a-b801-6265d834eb92
+	fromColumn: 'Sales Transaction'.OrderDateSK
+	toColumn: Date.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 1262261a-5707-4114-8bf2-a80f9b5432dc
+	fromColumn: 'Sales Transaction'.DeliveryDateSK
+	toColumn: Date.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 8003fe08-8b52-4c61-9f2a-516c15d3a079
+	fromColumn: 'Sales Transaction'.TransactionHourSK
+	toColumn: Time.TimeKey
+	crossFilteringBehavior: oneDirection
+
+relationship aacd8b69-e47a-44c5-8b62-af90e584fd30
+	fromColumn: 'Sales Transaction'.OrderHourSK
+	toColumn: Time.TimeKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 728a4973-bbd2-47d3-8633-6d602c980ddf
+	fromColumn: 'Sales Transaction'.DeliveryHourSK
+	toColumn: Time.TimeKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship a6667c18-ded0-4320-8c59-ab0bb0735365
+	fromColumn: 'Sales Transaction'.ChannelSK
+	toColumn: 'POS Channel'.ChannelSK
+	crossFilteringBehavior: oneDirection
+
+relationship 7d6d06b8-6a9b-41db-9fe2-54bab47af805
+	fromColumn: 'Sales Transaction'.CustomerSK
+	toColumn: Customer.CustomerSK
+	crossFilteringBehavior: oneDirection
+
+relationship 621526bb-8d1d-45ef-bb62-c7eb0b4a04cc
+	fromColumn: 'Sales Transaction'.EmployeeSK
+	toColumn: Employee.EmployeeSK
+	crossFilteringBehavior: oneDirection
+
+relationship f3fa4587-9680-4774-aa2b-1a54eb514c8f
+	fromColumn: 'Sales Transaction'.ProductSK
+	toColumn: Product.ProductSK
+	crossFilteringBehavior: oneDirection
+
+relationship 76677125-8d37-4d88-809f-58ae2caa5288
+	fromColumn: 'Sales Transaction'.StoreSK
+	toColumn: Store.StoreSK
+	crossFilteringBehavior: oneDirection
+
+relationship b9637270-5f80-46ac-a0b1-d4c4ba4a5f5b
+	fromColumn: 'Sales Transaction'.PromotionSK
+	toColumn: Promotion.PromotionSK
+	crossFilteringBehavior: oneDirection
+
+relationship 902c8485-a794-4f18-92c4-e1ff8dd353e5
+	fromColumn: 'Purchase Transaction'.TransactionDateSK
+	toColumn: Date.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship 9a364d7b-1d8d-4768-aabf-c909462209d8
+	fromColumn: 'Purchase Transaction'.OrderDateSK
+	toColumn: Date.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 0d652a70-23b1-4133-bb02-ebc0b95b2a2c
+	fromColumn: 'Purchase Transaction'.DeliveryDateSK
+	toColumn: Date.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 15470402-af5d-4b82-9d5e-791ad08e70b8
+	fromColumn: 'Purchase Transaction'.ShipDateSK
+	toColumn: Date.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 716329fb-d4cf-44b2-8b9b-6e4a8b52662a
+	fromColumn: 'Purchase Transaction'.TransactionHourSK
+	toColumn: Time.TimeKey
+	crossFilteringBehavior: oneDirection
+
+relationship 835bbd52-e4d3-4d00-b55a-f3cdc8d176e9
+	fromColumn: 'Purchase Transaction'.OrderHourSK
+	toColumn: Time.TimeKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship fdf1550c-593e-4def-ad90-1404ff35447a
+	fromColumn: 'Purchase Transaction'.DeliveryHourSK
+	toColumn: Time.TimeKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship a2c4c4f2-5231-469b-aacf-83a950cc762b
+	fromColumn: 'Purchase Transaction'.ShipHourSK
+	toColumn: Time.TimeKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 4a09ac22-52bb-4664-97f0-10c083eedfa2
+	fromColumn: 'Purchase Transaction'.VendorSK
+	toColumn: Vendor.VendorSK
+	crossFilteringBehavior: oneDirection
+
+relationship 4964502c-fe7f-4cb8-bcae-ac8f88d4a3cb
+	fromColumn: 'Purchase Transaction'.EmployeeSK
+	toColumn: Employee.EmployeeSK
+	crossFilteringBehavior: oneDirection
+
+relationship 2854a29f-023c-442f-939c-5a85232350e1
+	fromColumn: 'Purchase Transaction'.ProductSK
+	toColumn: Product.ProductSK
+	crossFilteringBehavior: oneDirection
+
+relationship 85bafacc-4f91-4066-b4f6-0328ab2634f2
+	fromColumn: 'Purchase Transaction'.StoreSK
+	toColumn: Store.StoreSK
+	crossFilteringBehavior: oneDirection
+
+relationship 6a4181c4-00aa-4a1f-807c-7caf24e4303e
+	fromColumn: 'Absent Fact'.EmployeeSK
+	toColumn: Employee.EmployeeSK
+	crossFilteringBehavior: oneDirection
+
+relationship ec6305ab-4f34-46d2-afa1-68b5406bb427
+	fromColumn: 'Absent Fact'.StoreSK
+	toColumn: Store.StoreSK
+	crossFilteringBehavior: oneDirection
+
+relationship 7bdfc640-795c-43f7-94e9-2f1514d55a73
+	fromColumn: 'Absent Fact'.AbsentDateSK
+	toColumn: Date.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship b38b06ed-40b7-4743-9978-175a97ed4ef6
+	fromColumn: 'Absent Fact'.Absent_CategorySK
+	toColumn: 'Absent Category'.Absent_CategorySK
+	crossFilteringBehavior: oneDirection
+
+relationship 083f72a7-5f40-4ef4-bc66-086b84cbf04c
+	fromColumn: 'Misconduct Fact'.EmployeeSK
+	toColumn: Employee.EmployeeSK
+	crossFilteringBehavior: oneDirection
+
+relationship 496f1318-af68-4acb-a947-891d102eaa6d
+	fromColumn: 'Misconduct Fact'.StoreSK
+	toColumn: Store.StoreSK
+	crossFilteringBehavior: oneDirection
+
+relationship 897d6d25-9b11-43ac-9d15-69cc066ba7bc
+	fromColumn: 'Misconduct Fact'.MisconductDateSK
+	toColumn: Date.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship 65beefa1-cec5-48a3-abb2-ebe79128c291
+	fromColumn: 'Misconduct Fact'.MisconductSK
+	toColumn: Misconduct.MisconductSK
+	crossFilteringBehavior: oneDirection
+
+relationship 691a00ed-57e5-439a-a210-41b2979a7af2
+	fromColumn: 'Misconduct Fact'.DecisionSK
+	toColumn: Decision.DecisionSK
+	crossFilteringBehavior: oneDirection
+
+relationship 17dd5bcf-213a-4b76-97ef-7880e1da9aa9
+	fromColumn: 'Overtime Fact'.EmployeeSK
+	toColumn: Employee.EmployeeSK
+	crossFilteringBehavior: oneDirection
+
+relationship 67ae2ec3-4c1a-4a60-a456-cd4f54911733
+	fromColumn: 'Overtime Fact'.OverTimeDateSK
+	toColumn: Date.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship 212a59bd-485e-4c45-b05b-0c8a554a04b7
+	fromColumn: 'Overtime Fact'.Overtime_StartTimeSK
+	toColumn: Time.TimeKey
+	crossFilteringBehavior: oneDirection
+
+relationship f255f100-abe9-4bbd-b35d-b8bab2dded38
+	fromColumn: 'Overtime Fact'.Overtime_EndTimeSK
+	toColumn: Time.TimeKey
+	isActive: false
+	crossFilteringBehavior: oneDirection

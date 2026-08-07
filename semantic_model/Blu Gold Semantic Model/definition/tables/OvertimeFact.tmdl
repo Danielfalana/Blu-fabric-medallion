@@ -1,0 +1,52 @@
+table 'Overtime Fact'
+	lineageTag: d30ca457-8cc5-4eb8-bb89-b9f2b9045d47
+
+	measure 'Total Overtime Records' = COUNTROWS('Overtime Fact')
+		formatString: #,##0
+		lineageTag: 84a024f4-af62-479a-8575-14af1a28cfc7
+
+	measure 'Total Overtime Hours' = SUMX('Overtime Fact', VAR StartH = LOOKUPVALUE('Time'[Hour], 'Time'[TimeKey], 'Overtime Fact'[Overtime_StartTimeSK]) VAR EndH = LOOKUPVALUE('Time'[Hour], 'Time'[TimeKey], 'Overtime Fact'[Overtime_EndTimeSK]) RETURN EndH - StartH)
+		formatString: 0.0
+		lineageTag: 076e932c-6778-4148-9215-d4d2c8300d3b
+
+	column EmployeeSK
+		dataType: int64
+		isHidden
+		sourceColumn: EmployeeSK
+		summarizeBy: none
+		lineageTag: d160ac60-5efc-44d7-941c-665b835891cd
+
+	column EmployeeName
+		dataType: string
+		isHidden
+		sourceColumn: EmployeeName
+		summarizeBy: none
+		lineageTag: 1cdbdc78-9fe0-44b8-9058-0e30696db73d
+
+	column OverTimeDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: OverTimeDateSK
+		summarizeBy: none
+		lineageTag: 9d2ec892-c425-48d5-8878-336651b9f4f5
+
+	column Overtime_StartTimeSK
+		dataType: int64
+		isHidden
+		sourceColumn: Overtime_StartTimeSK
+		summarizeBy: none
+		lineageTag: e17fc2f5-3ecd-418b-bdfe-69cd24de7bc9
+
+	column Overtime_EndTimeSK
+		dataType: int64
+		isHidden
+		sourceColumn: Overtime_EndTimeSK
+		summarizeBy: none
+		lineageTag: 9a34f06f-932f-4077-a750-ceae0180b4c7
+
+	partition 'Overtime Fact' = entity
+		mode: directLake
+		source
+			entityName: OvertimeFact
+			schemaName: Fact
+			expressionSource: DirectLakeSource

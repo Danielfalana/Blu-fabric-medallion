@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7aa8f0b1e35e851ba0b4",
+  "position": {
+    "x": 320,
+    "y": 20,
+    "z": 1000,
+    "height": 120,
+    "width": 280,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Misconduct Fact"
+                    }
+                  },
+                  "Property": "Misconduct Count"
+                }
+              },
+              "queryRef": "Misconduct Fact.Misconduct Count",
+              "nativeQueryRef": "Misconduct Count"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

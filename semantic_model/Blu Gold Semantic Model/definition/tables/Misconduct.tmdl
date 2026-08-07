@@ -1,0 +1,29 @@
+table Misconduct
+	lineageTag: 33375be3-d580-4126-8ebb-c10500cf840a
+
+	column MisconductSK
+		dataType: int64
+		isHidden
+		sourceColumn: MisconductSK
+		summarizeBy: none
+		lineageTag: 1bfd573b-6fd2-4087-8baf-e61e3f472017
+
+	column MisconductID
+		dataType: int64
+		isHidden
+		sourceColumn: MisconductID
+		summarizeBy: none
+		lineageTag: c54985c5-5985-44b6-bbdb-a29505323744
+
+	column 'Misconduct Description'
+		dataType: string
+		sourceColumn: MisconductDesc
+		summarizeBy: none
+		lineageTag: c9180beb-c932-418d-ad25-46f56bdab268
+
+	partition Misconduct = entity
+		mode: directLake
+		source
+			entityName: Misconduct
+			schemaName: Dim
+			expressionSource: DirectLakeSource

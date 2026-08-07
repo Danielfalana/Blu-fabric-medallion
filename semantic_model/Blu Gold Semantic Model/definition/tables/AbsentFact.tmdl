@@ -1,0 +1,47 @@
+table 'Absent Fact'
+	lineageTag: 33ecc58e-d006-4d46-80b7-905e5a7a39c1
+
+	measure 'Absence Count' = COUNTROWS('Absent Fact')
+		formatString: #,##0
+		lineageTag: 4935eb1c-0771-4f24-a3b4-88a75cf2cdee
+
+	column EmployeeSK
+		dataType: int64
+		isHidden
+		sourceColumn: EmployeeSK
+		summarizeBy: none
+		lineageTag: 3ea29514-2418-4f2b-b54a-fefd11fe27bc
+
+	column StoreSK
+		dataType: int64
+		isHidden
+		sourceColumn: StoreSK
+		summarizeBy: none
+		lineageTag: 30447646-8069-4443-bfb2-65cbee1e8056
+
+	column AbsentDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: AbsentDateSK
+		summarizeBy: none
+		lineageTag: 7f9393af-41aa-471d-8950-829953bb489d
+
+	column Absent_CategorySK
+		dataType: int64
+		isHidden
+		sourceColumn: Absent_CategorySK
+		summarizeBy: none
+		lineageTag: 5eb6f0bb-9ea4-45fa-979f-4c099c34c119
+
+	column 'Absent Hour'
+		dataType: int64
+		sourceColumn: AbsentHour
+		summarizeBy: none
+		lineageTag: 8c7c373c-d844-4619-a220-993e44852859
+
+	partition 'Absent Fact' = entity
+		mode: directLake
+		source
+			entityName: AbsentFact
+			schemaName: Fact
+			expressionSource: DirectLakeSource

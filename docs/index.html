@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blu — Fabric Medallion</title>
+<meta name="description" content="A Microsoft Fabric Medallion analytics platform built end-to-end with an AI coding agent, human-reviewed at every decision.">
+<style>
+  /* ============ DESIGN PLAN ============
+     Color   : a foundry at night. Warm near-black ground, ledger-paper ink,
+               and the three metals the pipeline is literally named after
+               (bronze / silver / gold) as the only accents, plus a single
+               engineer's red pencil reserved for corrections.
+     Type    : technical monospace for structure (labels, headers, data,
+               since this is a data platform and schema-like type carries
+               real meaning here) paired with a warm serif body for the
+               narration, which is written in first person, like field notes.
+     Layout  : an engineering drawing. A title-block hero, then a vertical
+               leader line running down the page connecting four numbered
+               stations (Bronze, Silver, Gold, Consumption), each a bordered
+               panel with corner tick marks, annotated with what actually
+               happened while I built it.
+     Committing to dark only: a blueprint is, by definition, pale linework
+     on a dark ground. That convention is the point, not an omission.
+  ============================================= */
+
+  :root {
+    --foundry: #15130f;
+    --foundry-2: #1d1a14;
+    --foundry-3: #262117;
+    --parchment: #eee6d6;
+    --parchment-dim: #a89d87;
+    --bronze: #c17a45;
+    --silver: #b7c0c4;
+    --gold: #d4af37;
+    --rule: rgba(238, 230, 214, 0.14);
+    --rule-strong: rgba(238, 230, 214, 0.28);
+    --redline: #c1502f;
+
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--foundry);
+    color: var(--parchment);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body { overflow-x: hidden; }
+
+  a { color: var(--gold); text-decoration-color: rgba(212, 175, 55, 0.4); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--gold); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  h1, h2, h3 { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.04em; text-wrap: balance; margin: 0; font-weight: 700; }
+
+  .label {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    color: var(--parchment-dim);
+  }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------------- Hero / title block ---------------- */
+  .hero {
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 56px 0 48px;
+    position: relative;
+  }
+  .titleblock {
+    border: 1px solid var(--rule-strong);
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px 32px;
+    position: relative;
+  }
+  .titleblock::before, .titleblock::after,
+  .tb-corner-br, .tb-corner-tr {
+    content: "";
+    position: absolute;
+    width: 10px; height: 10px;
+    border-color: var(--gold);
+  }
+  .titleblock::before { top: -1px; left: -1px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .titleblock::after { bottom: -1px; left: -1px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .tb-corner-tr { top: -1px; right: -1px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .tb-corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+  .wordmark {
+    font-family: var(--mono);
+    font-size: clamp(3rem, 11vw, 5.2rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--parchment);
+    margin: 0 0 6px;
+  }
+  .wordmark span { color: var(--gold); }
+  .hero-sub { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.95rem; color: var(--silver); }
+
+  .tb-meta { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 14px 28px; align-content: start; }
+  .tb-meta dt { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--parchment-dim); margin: 0; }
+  .tb-meta dd { font-family: var(--mono); font-size: 0.86rem; margin: 3px 0 0; color: var(--parchment); font-variant-numeric: tabular-nums; }
+
+  .thesis { font-size: 1.22rem; line-height: 1.55; max-width: 62ch; margin: 30px 0 0; color: var(--parchment); }
+  .thesis em { font-style: italic; color: var(--silver); }
+
+  /* ---------------- Section scaffolding ---------------- */
+  section { padding: 64px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px; }
+  .section-head .label { white-space: nowrap; }
+  .section-head .rule { flex: 1; height: 1px; background: var(--rule-strong); }
+  .section-title { font-size: 1.5rem; }
+
+  p.lede { max-width: 68ch; color: var(--parchment); }
+  p.lede + p.lede { margin-top: 14px; }
+
+  /* ---------------- Pipeline spine ---------------- */
+  .spine { position: relative; padding-left: 40px; }
+  .spine::before {
+    content: "";
+    position: absolute;
+    left: 11px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(var(--bronze), var(--silver), var(--gold));
+    opacity: 0.55;
+  }
+  .spine::after {
+    content: "";
+    position: absolute;
+    left: 8px; top: 8px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 1px rgba(212,175,55,0.6);
+    animation: flow 7s linear infinite;
+  }
+  @keyframes flow {
+    0% { top: 8px; opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { top: calc(100% - 8px); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spine::after { animation: none; opacity: 0; }
+  }
+
+  .station {
+    position: relative;
+    margin-bottom: 40px;
+    border: 1px solid var(--rule-strong);
+    background: var(--foundry-2);
+    padding: 24px 26px 26px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .station.in { opacity: 1; transform: translateY(0); }
+  .station:last-child { margin-bottom: 0; }
+
+  .station::before {
+    content: attr(data-n);
+    position: absolute;
+    left: -40px; top: 22px;
+    width: 23px; height: 23px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    background: var(--foundry);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 0.7rem; color: var(--parchment-dim);
+  }
+
+  .station-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .swatch { width: 12px; height: 12px; flex: none; }
+  .station-name { font-size: 1.05rem; letter-spacing: 0.03em; }
+  .station-tag { font-family: var(--mono); font-size: 0.7rem; color: var(--parchment-dim); text-transform: none; letter-spacing: 0; }
+
+  .station p { margin: 0 0 12px; color: var(--parchment); max-width: 64ch; }
+  .station p:last-of-type { margin-bottom: 0; }
+
+  .fieldnote {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--parchment-dim);
+    border-left: 2px solid var(--rule-strong);
+    padding: 4px 0 4px 14px;
+    margin-top: 14px;
+  }
+  .fieldnote b { color: var(--parchment); font-weight: 600; }
+
+  .bronze-line::before { border-color: var(--bronze); }
+  .silver-line::before { border-color: var(--silver); }
+  .gold-line::before { border-color: var(--gold); }
+
+  /* ---------------- Diagrams ---------------- */
+  .diagram { margin: 4px 0 40px; }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  .diagram svg text { font-family: var(--mono); }
+  .diagram figcaption {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--parchment-dim);
+    max-width: 62ch;
+  }
+
+  /* ---------------- Redline correction block ---------------- */
+  .redline {
+    border: 1px dashed var(--redline);
+    background: rgba(193, 80, 47, 0.07);
+    padding: 22px 24px;
+    margin-top: 20px;
+  }
+  .redline .label { color: var(--redline); }
+  .redline del { color: var(--parchment-dim); text-decoration-color: var(--redline); }
+  .redline strong { color: var(--parchment); }
+  .redline p { margin: 10px 0 0; }
+  .redline p:first-of-type { margin-top: 12px; }
+
+  /* ---------------- BOM / tech stack table ---------------- */
+  table.bom { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.86rem; }
+  table.bom caption { text-align: left; margin-bottom: 14px; }
+  .bom-scroll { overflow-x: auto; }
+  table.bom th, table.bom td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.bom th { color: var(--parchment-dim); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+  table.bom td.layer { color: var(--gold); white-space: nowrap; }
+  table.bom tr:last-child td { border-bottom: none; }
+
+  /* ---------------- Rules list ---------------- */
+  .rules { display: grid; gap: 18px; }
+  .rule-item { display: grid; grid-template-columns: 28px 1fr; gap: 14px; }
+  .rule-item .idx { font-family: var(--mono); color: var(--parchment-dim); font-size: 0.8rem; padding-top: 2px; }
+  .rule-item p { margin: 0; color: var(--parchment); }
+  .rule-item strong { color: var(--parchment); }
+
+  /* ---------------- Status stamps ---------------- */
+  .stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .stamp {
+    border: 1px solid var(--rule-strong);
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .stamp span.phase { font-size: 0.88rem; }
+  .stamp span.mark {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .mark.pass { color: var(--gold); }
+  .mark.wip { color: var(--silver); }
+
+  /* ---------------- Footer ---------------- */
+  footer { padding: 48px 0 64px; }
+  .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
+  .footer-note { max-width: 46ch; color: var(--parchment-dim); font-size: 0.92rem; }
+  .footer-links { display: flex; gap: 20px; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .titleblock { grid-template-columns: 1fr; }
+    .spine { padding-left: 30px; }
+    .station::before { left: -30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="titleblock">
+      <div class="tb-corner-tr"></div>
+      <div class="tb-corner-br"></div>
+      <div>
+        <p class="wordmark">BLU<span>.</span></p>
+        <p class="hero-sub">Fabric Medallion Analytics</p>
+      </div>
+      <dl class="tb-meta">
+        <div><dt>Subject</dt><dd>830 stores / 74 states</dd></div>
+        <div><dt>Scope</dt><dd>13 requirements</dd></div>
+        <div><dt>Built by</dt><dd>Claude Code, human-reviewed</dd></div>
+        <div><dt>Status</dt><dd>Phase 7 of 7</dd></div>
+      </dl>
+    </div>
+
+    <p class="thesis">Blu isn't a real company. I made it up, along with its 830 stores, 74 states,
+    and three years of stubbornly messy transaction data. What's real is the platform I built to
+    make sense of all of it: <em>a Microsoft Fabric Medallion pipeline, built together with an AI
+    coding agent</em>, with me catching and correcting it every time it got something wrong.</p>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head"><span class="label">00 · The brief</span><span class="rule"></span></div>
+    <p class="lede">Blu Grocery Chain had a design for an on-prem warehouse that never actually got
+    built: OLTP into T-SQL staging, into a star schema, into SSAS, out to Power BI. It also had
+    thirteen numbered questions it still couldn't answer, like which vendors' delays actually hurt
+    delivery, how often POS hardware gets swapped out, and whether a change in someone's marital
+    status moves their overtime hours. The brief was to rebuild it as a Fabric Medallion platform
+    instead, and to fix the original design's problems rather than carry them forward.</p>
+    <p class="lede">What follows is that platform, told the way I'd walk someone through a refinery
+    floor: raw material in, material refined, material shipped.</p>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="section-head"><span class="label">01 · How it's built</span><span class="rule"></span></div>
+    <h2 class="section-title" style="margin-bottom:20px;">Ore to ingot</h2>
+
+    <figure class="diagram" role="img" aria-label="Diagram of the pipeline: source data lands in Bronze, bypassing a broken gateway with a direct write, then gets cleaned in Silver, turned into versioned dimensions and facts in Gold, and reaches Consumption as a Direct Lake semantic model and reports. Silver and Gold run automatically every night at 1 AM; Bronze only loads once.">
+      <svg viewBox="0 0 880 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--parchment-dim)"></path>
+          </marker>
+        </defs>
+
+        <g font-size="12">
+          <rect x="25" y="40" width="130" height="56" fill="none" stroke="var(--rule-strong)"></rect>
+          <text x="90" y="64" text-anchor="middle" fill="var(--parchment)" font-weight="700">Source</text>
+          <text x="90" y="82" text-anchor="middle" fill="var(--parchment-dim)" font-size="10">OLTP + HR files</text>
+
+          <rect x="200" y="40" width="130" height="56" fill="none" stroke="var(--bronze)"></rect>
+          <text x="265" y="64" text-anchor="middle" fill="var(--parchment)" font-weight="700">Bronze</text>
+          <text x="265" y="82" text-anchor="middle" fill="var(--parchment-dim)" font-size="10">bronze_lh</text>
+
+          <rect x="375" y="40" width="130" height="56" fill="none" stroke="var(--silver)"></rect>
+          <text x="440" y="64" text-anchor="middle" fill="var(--parchment)" font-weight="700">Silver</text>
+          <text x="440" y="82" text-anchor="middle" fill="var(--parchment-dim)" font-size="10">silver_transform</text>
+
+          <rect x="550" y="40" width="130" height="56" fill="none" stroke="var(--gold)"></rect>
+          <text x="615" y="64" text-anchor="middle" fill="var(--parchment)" font-weight="700">Gold</text>
+          <text x="615" y="82" text-anchor="middle" fill="var(--parchment-dim)" font-size="10">gold_wh</text>
+
+          <rect x="725" y="40" width="130" height="56" fill="none" stroke="var(--rule-strong)"></rect>
+          <text x="790" y="64" text-anchor="middle" fill="var(--parchment)" font-weight="700">Consumption</text>
+          <text x="790" y="82" text-anchor="middle" fill="var(--parchment-dim)" font-size="10">model + reports</text>
+        </g>
+
+        <g stroke="var(--parchment-dim)" stroke-width="1">
+          <line x1="155" y1="68" x2="197" y2="68" marker-end="url(#arrow1)"></line>
+          <line x1="330" y1="68" x2="372" y2="68" marker-end="url(#arrow1)"></line>
+          <line x1="505" y1="68" x2="547" y2="68" marker-end="url(#arrow1)"></line>
+          <line x1="680" y1="68" x2="722" y2="68" marker-end="url(#arrow1)"></line>
+        </g>
+
+        <g font-size="9.5" fill="var(--parchment-dim)" text-anchor="middle">
+          <text x="176" y="28">bypasses gateway</text>
+          <text x="351" y="28">cleaned</text>
+          <text x="526" y="28">versioned</text>
+          <text x="701" y="28">Direct Lake</text>
+        </g>
+
+        <g stroke="var(--parchment-dim)" stroke-dasharray="3 3" fill="none">
+          <path d="M200,112 L200,120 L330,120 L330,112"></path>
+        </g>
+        <text x="265" y="136" text-anchor="middle" font-size="10" fill="var(--parchment-dim)">one-time load</text>
+
+        <g stroke="var(--gold)" stroke-dasharray="3 3" fill="none">
+          <path d="M375,112 L375,120 L680,120 L680,112"></path>
+        </g>
+        <text x="527" y="136" text-anchor="middle" font-size="10" fill="var(--gold)">runs nightly, 1:00 AM</text>
+      </svg>
+      <figcaption>How data actually moves. Bronze loads once and stays out of the schedule; Silver and Gold are the part that runs itself every night.</figcaption>
+    </figure>
+
+    <div class="spine">
+      <article class="station bronze-line" data-n="Br">
+        <div class="station-head">
+          <span class="swatch" style="background:var(--bronze)"></span>
+          <span class="station-name">Bronze: raw intake</span>
+          <span class="station-tag">bronze_lh · Lakehouse</span>
+        </div>
+        <p>I landed nine OLTP tables and six HR extracts untouched, plus five normalized lookup
+        tables the original design document never even mentioned. I only found those by querying
+        the live database schema directly instead of trusting the paperwork. The big tables get
+        written in 150,000-row chunks, because trying to write all 1.1 million rows of the sales
+        table in a single shot kept timing out.</p>
+        <div class="fieldnote"><b>Field note:</b> the on-prem gateway that was supposed to carry
+        this data into Fabric has a relay error I never managed to fix. I ruled out a proxy
+        misconfiguration, antivirus interference, firewall rules, clock skew, and an Azure outage,
+        one by one. Rather than get stuck on it, Bronze writes straight to OneLake from a script
+        running on my own machine. It's the one place in this project that doesn't run natively
+        inside Fabric, and it's the only layer with an actual, documented reason for that.</div>
+      </article>
+
+      <article class="station silver-line" data-n="Si">
+        <div class="station-head">
+          <span class="swatch" style="background:var(--silver)"></span>
+          <span class="station-name">Silver: cleaned and reconciled</span>
+          <span class="station-tag">silver_transform · Notebook</span>
+        </div>
+        <p>This layer runs as one PySpark notebook instead of a warehouse. A Lakehouse's SQL
+        endpoint is read-only, and the raw HR files aren't Delta tables yet, so no T-SQL engine
+        could even reach them. Every cleaning rule in here got checked against the live data
+        before I trusted it. None of it came straight from the design document.</p>
+        <div class="fieldnote"><b>Field note:</b> 86 of the 830 stores had a raw
+        <code>StateID</code> that disagreed with the state you'd get by looking up their city. The
+        likely cause was synthetic city names colliding, like Birmingham, England versus
+        Birmingham, Alabama. I resolved it by trusting the city-derived join and logging the
+        conflict instead of quietly picking a side. I found the same kind of thing in the HR data:
+        143,000 duplicate absence records, 131,000 duplicate misconduct records, and 48,000
+        completely blank rows. Every one of those got counted before it got fixed.</div>
+      </article>
+
+      <article class="station gold-line" data-n="Go">
+        <div class="station-head">
+          <span class="swatch" style="background:var(--gold)"></span>
+          <span class="station-name">Gold: dimensional, versioned</span>
+          <span class="station-tag">gold_wh · Warehouse</span>
+        </div>
+        <p>Twelve dimensions, five facts that only ever get appended to. Type 1 dimensions update
+        in place. Type 2 dimensions (Product, POS Channel, Vendor, Employee) actually keep their
+        version history: when a row changes, the old version closes out with a real end date, and
+        the new version opens with no end date at all. That's what finally makes a question like
+        "how often does POS hardware get replaced" answerable. Getting data from Bronze through
+        Silver into Gold is incremental too. Only rows Gold doesn't already have get reprocessed,
+        so a missed night quietly catches itself up instead of needing a separate backfill.</p>
+
+        <div class="redline">
+          <span class="label">A correction, caught before Consumption got built on top of it</span>
+          <p><del>My first build dropped and rebuilt every dimension from scratch on every single
+          run, keyed by a surrogate that just counted up.</del></p>
+          <p><strong>That was wrong.</strong> A design that rebuilds everything every run can never
+          hold onto the version history several of these 13 requirements actually need. I fixed
+          it: tables get created once, changes get real upserts and real version history, and the
+          surrogate keys are derived from the business key itself, so a rebuild always lands on
+          the same key it used before. I ran one clean historical reset under the corrected
+          design, and Gold hasn't been dropped since.</p>
+        </div>
+
+        <figure class="diagram" style="margin-top:26px;" role="img" aria-label="Comparison diagram: in the first build, every pipeline run replaces a dimension row with a brand new surrogate key, so no history survives from one run to the next. In the corrected design, the same row keeps one continuous identity across runs and only splits into a new version at the exact moment the underlying data changes, with the closed version getting a real end date and the new version left open with no end date.">
+          <svg viewBox="0 0 880 275" xmlns="http://www.w3.org/2000/svg">
+            <text x="25" y="22" font-size="12" font-weight="700" fill="var(--redline)">First build: every run starts over</text>
+            <g font-size="11" text-anchor="middle">
+              <rect x="85" y="42" width="110" height="42" fill="none" stroke="var(--redline)"></rect>
+              <text x="140" y="67" fill="var(--parchment)">SK 1</text>
+              <rect x="345" y="42" width="110" height="42" fill="none" stroke="var(--redline)"></rect>
+              <text x="400" y="67" fill="var(--parchment)">SK 2</text>
+              <rect x="605" y="42" width="110" height="42" fill="none" stroke="var(--redline)"></rect>
+              <text x="660" y="67" fill="var(--parchment)">SK 3</text>
+            </g>
+            <g stroke="var(--redline)" stroke-width="1.5">
+              <line x1="264" y1="57" x2="276" y2="69"></line>
+              <line x1="264" y1="69" x2="276" y2="57"></line>
+              <line x1="524" y1="57" x2="536" y2="69"></line>
+              <line x1="524" y1="69" x2="536" y2="57"></line>
+            </g>
+            <text x="270" y="98" text-anchor="middle" font-size="9.5" fill="var(--parchment-dim)">discarded</text>
+            <text x="530" y="98" text-anchor="middle" font-size="9.5" fill="var(--parchment-dim)">discarded</text>
+
+            <text x="25" y="148" font-size="12" font-weight="700" fill="var(--gold)">Corrected: history stays</text>
+
+            <line x1="400" y1="160" x2="400" y2="222" stroke="var(--parchment-dim)" stroke-dasharray="2 3"></line>
+            <text x="400" y="152" text-anchor="middle" font-size="9.5" fill="var(--parchment-dim)">row actually changes</text>
+
+            <rect x="85" y="172" width="315" height="40" fill="rgba(212,175,55,0.08)" stroke="var(--gold)"></rect>
+            <text x="242" y="196" text-anchor="middle" font-size="11" fill="var(--parchment)">Version 1</text>
+            <text x="400" y="230" text-anchor="middle" font-size="9.5" fill="var(--parchment-dim)">EndDate: real date</text>
+
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="var(--gold)"></path>
+              </marker>
+            </defs>
+            <rect x="400" y="172" width="300" height="40" fill="rgba(212,175,55,0.08)" stroke="var(--gold)"></rect>
+            <line x1="700" y1="192" x2="722" y2="192" stroke="var(--gold)" marker-end="url(#arrow2)"></line>
+            <text x="550" y="196" text-anchor="middle" font-size="11" fill="var(--parchment)">Version 2</text>
+            <text x="660" y="230" text-anchor="middle" font-size="9.5" fill="var(--parchment-dim)">EndDate: NULL</text>
+
+            <line x1="60" y1="248" x2="740" y2="248" stroke="var(--rule-strong)"></line>
+            <g font-size="10" fill="var(--parchment-dim)" text-anchor="middle">
+              <line x1="140" y1="244" x2="140" y2="252" stroke="var(--rule-strong)"></line>
+              <text x="140" y="265">Run 1</text>
+              <line x1="400" y1="244" x2="400" y2="252" stroke="var(--rule-strong)"></line>
+              <text x="400" y="265">Run 2</text>
+              <line x1="660" y1="244" x2="660" y2="252" stroke="var(--rule-strong)"></line>
+              <text x="660" y="265">Run 3</text>
+            </g>
+          </svg>
+          <figcaption>Same three pipeline runs, two designs. The first build gave every row a new identity each time, whether or not anything changed. The corrected one keeps a single identity and only opens a new version the moment the real row actually changes.</figcaption>
+        </figure>
+      </article>
+
+      <article class="station" data-n="Cn" style="border-color:var(--rule-strong);">
+        <div class="station-head">
+          <span class="swatch" style="background:var(--parchment)"></span>
+          <span class="station-name">Consumption: shipped</span>
+          <span class="station-tag">Direct Lake · Reports</span>
+        </div>
+        <p>The Blu Gold Semantic Model sits directly over the warehouse's OneLake files in Direct
+        Lake mode, so there's no import step and no DirectQuery involved. It has thirty-seven
+        relationships and about twenty-five measures, and I traced every one of them back to one
+        of the thirteen original requirements. Blu Department Reports (Sales, Purchasing, HR) sits
+        on top of that. I hand-wrote both of them as raw TMDL and PBIR text and deployed them
+        straight through the REST API, because the officially recommended authoring tools needed
+        admin rights and a desktop app I didn't have in this environment.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="orchestration">
+  <div class="wrap">
+    <div class="section-head"><span class="label">02 · Running on its own</span><span class="rule"></span></div>
+    <h2 class="section-title" style="margin-bottom:16px;">A pipeline that keeps itself going</h2>
+    <p class="lede">A native Fabric Data Pipeline runs Silver into Gold on a schedule set through
+    Fabric's own Job Scheduler: 1:00&nbsp;AM, every night, running on Fabric's own infrastructure
+    whether or not my laptop happens to be on. Success and failure go out as separate emails
+    through a native Office&nbsp;365 Outlook activity, which (by Microsoft's own design) only
+    works with a real, signed-in Outlook account, never a service principal.</p>
+    <p class="lede">I left Bronze out of the nightly run on purpose. It's a one-time historical
+    load, not something trickling in daily from a live source, so scheduling it every night
+    wouldn't actually accomplish anything.</p>
+  </div>
+</section>
+
+<section id="materials">
+  <div class="wrap">
+    <div class="section-head"><span class="label">03 · What it's built with</span><span class="rule"></span></div>
+    <div class="bom-scroll">
+      <table class="bom">
+        <caption class="label">Stock and tooling, by station</caption>
+        <thead>
+          <tr><th>Station</th><th>Material</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="layer">Source</td><td>SQL Server (OLTP), raw CSV extracts</td></tr>
+          <tr><td class="layer">Bronze / Silver</td><td>Fabric Lakehouse, Delta Lake, PySpark notebooks</td></tr>
+          <tr><td class="layer">Gold</td><td>Fabric Warehouse (T-SQL), notebook-native orchestration</td></tr>
+          <tr><td class="layer">Consumption</td><td>Direct Lake semantic model (TMDL), Power BI reports (PBIR)</td></tr>
+          <tr><td class="layer">Orchestration</td><td>Fabric Data Pipelines, Job Scheduler API</td></tr>
+          <tr><td class="layer">Tooling</td><td>Python, Fabric REST API, service-principal and notebook-native auth</td></tr>
+          <tr><td class="layer">Built by</td><td>Claude Code, with every architectural call reviewed by me</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="shop-rules">
+  <div class="wrap">
+    <div class="section-head"><span class="label">04 · Rules I kept</span><span class="rule"></span></div>
+    <h2 class="section-title" style="margin-bottom:24px;">Learned the hard way, then applied for the rest of the build</h2>
+    <div class="rules">
+      <div class="rule-item">
+        <span class="idx">01</span>
+        <p><strong>Check the live system, not the paperwork.</strong> A design document tells you
+        what someone intended, not a guaranteed-complete inventory of what actually exists. I only
+        found the five missing lookup tables and the Store.StateID conflict by querying the live
+        data directly, not by trusting the STTM.</p>
+      </div>
+      <div class="rule-item">
+        <span class="idx">02</span>
+        <p><strong>Nothing outside Fabric moves data without a real, documented reason.</strong>
+        Bronze's gateway failure is that reason. Silver and Gold don't have one, so they run
+        natively inside Fabric even where building locally first would have been quicker.</p>
+      </div>
+      <div class="rule-item">
+        <span class="idx">03</span>
+        <p><strong>Nothing gets deleted outright.</strong> When something's superseded, I flag it
+        for a person to remove themselves rather than quietly deleting it myself.</p>
+      </div>
+      <div class="rule-item">
+        <span class="idx">04</span>
+        <p><strong>A "Completed" message is not proof of anything.</strong> I re-checked row
+        counts, null keys, and idempotency live after almost every step. A doubled HR fact table,
+        a silently corrupted generated notebook, and an end-date ordering bug were only ever
+        caught because I went and looked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <div class="section-head"><span class="label">05 · Where it stands</span><span class="rule"></span></div>
+    <div class="stamps">
+      <div class="stamp"><span class="phase">Requirements and design review</span><span class="mark pass">PASS</span></div>
+      <div class="stamp"><span class="phase">Environment setup</span><span class="mark pass">PASS</span></div>
+      <div class="stamp"><span class="phase">Bronze</span><span class="mark pass">PASS</span></div>
+      <div class="stamp"><span class="phase">Silver</span><span class="mark pass">PASS</span></div>
+      <div class="stamp"><span class="phase">Gold (SCD1/SCD2, incremental)</span><span class="mark pass">PASS</span></div>
+      <div class="stamp"><span class="phase">Consumption</span><span class="mark pass">PASS</span></div>
+      <div class="stamp"><span class="phase">Nightly orchestration</span><span class="mark pass">PASS</span></div>
+      <div class="stamp"><span class="phase">Validation and handover</span><span class="mark wip">IN PROGRESS</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <p class="footer-note">The full build log, every decision, bug, and correction, in the order
+      it actually happened, lives in <code>CLAUDE.md</code> at the repo root.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Danielfalana/Blu-fabric-medallion">Repository</a>
+        <a href="https://claude.com/claude-code">Built with Claude Code</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var stations = document.querySelectorAll('.station');
+    if (!('IntersectionObserver' in window)) {
+      stations.forEach(function (s) { s.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    stations.forEach(function (s) { io.observe(s); });
+  })();
+</script>
+</body>
+</html>

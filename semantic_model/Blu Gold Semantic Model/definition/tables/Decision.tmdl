@@ -1,0 +1,29 @@
+table Decision
+	lineageTag: 29755a29-5a3a-4099-84f3-ff2025ca42ed
+
+	column DecisionSK
+		dataType: int64
+		isHidden
+		sourceColumn: DecisionSK
+		summarizeBy: none
+		lineageTag: f1c6fd13-ea9d-4a65-bf7e-2eecaf1f7b60
+
+	column DecisionID
+		dataType: int64
+		isHidden
+		sourceColumn: DecisionID
+		summarizeBy: none
+		lineageTag: 23dbf144-b9fa-4693-8217-625f47bc9499
+
+	column Decision
+		dataType: string
+		sourceColumn: Decision
+		summarizeBy: none
+		lineageTag: df072829-bf3d-43fb-a9bf-5bc6dc77c336
+
+	partition Decision = entity
+		mode: directLake
+		source
+			entityName: Decision
+			schemaName: Dim
+			expressionSource: DirectLakeSource

@@ -1,0 +1,80 @@
+table 'POS Channel'
+	lineageTag: f14ec122-5191-4aa2-8ae0-e5c01259ea7e
+
+	measure 'Total Device Versions' = COUNTROWS('POS Channel')
+		formatString: #,##0
+		lineageTag: 100eadb1-60c7-4c73-b6a9-f70e5a2608ed
+
+	measure 'Distinct Channels' = DISTINCTCOUNT('POS Channel'[ChannelID])
+		formatString: #,##0
+		lineageTag: d5b7edc5-2bd2-43fb-b2dd-7815fbcdfb12
+
+	measure 'Device Replacements' = [Total Device Versions] - [Distinct Channels]
+		formatString: #,##0
+		lineageTag: f288500d-7d99-4217-8fa7-8e1c94341189
+
+	column ChannelSK
+		dataType: int64
+		isHidden
+		sourceColumn: ChannelSK
+		summarizeBy: none
+		lineageTag: e2756cc0-b192-41fb-bea0-1f7281a8dd0d
+
+	column ChannelID
+		dataType: int64
+		isHidden
+		sourceColumn: ChannelID
+		summarizeBy: none
+		lineageTag: c4d7fffa-bfd0-463e-b953-812790fef7c1
+
+	column 'Channel No'
+		dataType: string
+		sourceColumn: ChannelNo
+		summarizeBy: none
+		lineageTag: 1455b3cb-2c85-445f-b496-3dec975d35b4
+
+	column 'Device Model'
+		dataType: string
+		sourceColumn: DeviceModel
+		summarizeBy: none
+		lineageTag: 91b25866-b766-46c4-8720-38a53a28d0a7
+
+	column 'Serial No'
+		dataType: string
+		sourceColumn: SerialNo
+		summarizeBy: none
+		lineageTag: b0d1294e-c169-45a9-9305-f0984f85abe6
+
+	column 'Installation Date'
+		dataType: dateTime
+		sourceColumn: InstallationDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 0a908755-ea5c-454c-9f2a-413a64e6e81e
+
+	column 'Version Start Date'
+		dataType: dateTime
+		sourceColumn: StartDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 0d1edaf9-49b9-4bc4-8a8e-5eb8ff31e3dd
+
+	column 'Version End Date'
+		dataType: dateTime
+		sourceColumn: EndDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 984eeeaf-c470-400c-bce6-69102f26ca1a
+
+	column 'Is Current Version'
+		dataType: boolean
+		sourceColumn: Active
+		summarizeBy: none
+		lineageTag: ca29c1bd-97ae-4680-9292-f84c86f576a3
+
+	partition 'POS Channel' = entity
+		mode: directLake
+		source
+			entityName: POSChannel
+			schemaName: Dim
+			expressionSource: DirectLakeSource

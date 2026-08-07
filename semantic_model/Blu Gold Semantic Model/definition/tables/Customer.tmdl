@@ -1,0 +1,47 @@
+table Customer
+	lineageTag: 8e116346-f728-4652-9925-c153130e61d9
+
+	column CustomerSK
+		dataType: int64
+		isHidden
+		sourceColumn: CustomerSK
+		summarizeBy: none
+		lineageTag: 4a0dc35d-2ebc-4cf9-924d-16cc72d0b714
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		sourceColumn: CustomerID
+		summarizeBy: none
+		lineageTag: cb8e11b9-4ed8-4c82-afac-9399d2c3c2d8
+
+	column 'Full Name'
+		dataType: string
+		sourceColumn: FullName
+		summarizeBy: none
+		lineageTag: 6107f0a4-2153-4138-bcbb-c89d98bb6687
+
+	column 'Customer Address'
+		dataType: string
+		sourceColumn: CustomerAddress
+		summarizeBy: none
+		lineageTag: 4a171ee8-8fba-43a0-b72e-ef04dda675df
+
+	column City
+		dataType: string
+		sourceColumn: CityName
+		summarizeBy: none
+		lineageTag: 7d9828de-5b40-47b1-82af-ddafcbeb15eb
+
+	column State
+		dataType: string
+		sourceColumn: State
+		summarizeBy: none
+		lineageTag: 712defde-7903-4085-aefe-e59e5b84fe61
+
+	partition Customer = entity
+		mode: directLake
+		source
+			entityName: Customer
+			schemaName: Dim
+			expressionSource: DirectLakeSource

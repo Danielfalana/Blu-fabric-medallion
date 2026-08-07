@@ -1,5 +1,5 @@
 """
-One-time data-prep fix for the Tesca portfolio demo.
+One-time data-prep fix for the Blu portfolio demo.
 
 OvertimeData.csv's StartOvertime/EndOvertime dates topped out at 2025-12-12 - entirely
 in the past relative to any real-world pipeline run - while every other source

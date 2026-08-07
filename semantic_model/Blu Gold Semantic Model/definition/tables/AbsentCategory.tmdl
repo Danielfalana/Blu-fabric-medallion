@@ -1,0 +1,29 @@
+table 'Absent Category'
+	lineageTag: f2af1fde-a4cd-411e-91d6-d74ecd3dffcb
+
+	column Absent_CategorySK
+		dataType: int64
+		isHidden
+		sourceColumn: Absent_CategorySK
+		summarizeBy: none
+		lineageTag: 909d20b8-6934-42a4-a078-7eef3ed3f180
+
+	column Absent_CategoryID
+		dataType: int64
+		isHidden
+		sourceColumn: Absent_CategoryID
+		summarizeBy: none
+		lineageTag: 2e9779f7-1f22-40e2-b957-ea512a40f116
+
+	column 'Absent Category'
+		dataType: string
+		sourceColumn: Absent_Category
+		summarizeBy: none
+		lineageTag: e74a15b4-6347-4fb8-bd0b-65d87628af49
+
+	partition 'Absent Category' = entity
+		mode: directLake
+		source
+			entityName: AbsentCategory
+			schemaName: Dim
+			expressionSource: DirectLakeSource

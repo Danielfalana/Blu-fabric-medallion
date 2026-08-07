@@ -1,0 +1,92 @@
+table Vendor
+	lineageTag: 7758d12f-da48-47b2-8c20-b2c8634500ec
+
+	measure 'Total Vendor Versions' = COUNTROWS(Vendor)
+		formatString: #,##0
+		lineageTag: b22f5408-a952-4a09-a063-5ff87fde3a0d
+
+	measure 'Distinct Vendors' = DISTINCTCOUNT(Vendor[VendorID])
+		formatString: #,##0
+		lineageTag: 5dbb0b92-1f40-4eb5-ae48-b5a8487e9ce2
+
+	measure 'Vendor Info Changes' = [Total Vendor Versions] - [Distinct Vendors]
+		formatString: #,##0
+		lineageTag: a472dc8e-edab-4bf9-a840-5d60ec9e1b7a
+
+	column VendorSK
+		dataType: int64
+		isHidden
+		sourceColumn: VendorSK
+		summarizeBy: none
+		lineageTag: e395bf19-6912-49d4-a1c6-7d7f92523a0e
+
+	column VendorID
+		dataType: int64
+		isHidden
+		sourceColumn: VendorID
+		summarizeBy: none
+		lineageTag: 2bfcb410-2f93-4db4-b5e6-bbdbff88e802
+
+	column 'Vendor No'
+		dataType: int64
+		isHidden
+		sourceColumn: VendorNo
+		summarizeBy: none
+		lineageTag: 76569bfa-9f25-47c1-a55d-f189263ec3e5
+
+	column 'Vendor Name'
+		dataType: string
+		sourceColumn: VendorName
+		summarizeBy: none
+		lineageTag: e2ed1c1f-f6f9-4e46-b9fb-7a8a9b9f5b92
+
+	column 'Registration No'
+		dataType: string
+		sourceColumn: RegistrationNo
+		summarizeBy: none
+		lineageTag: 879cfa79-5251-4dba-920e-4b0870f1095f
+
+	column 'Vendor Address'
+		dataType: string
+		sourceColumn: VendorAddress
+		summarizeBy: none
+		lineageTag: 44d0a5a2-4a0d-4e9a-89ab-b781532cdb79
+
+	column City
+		dataType: string
+		sourceColumn: CityName
+		summarizeBy: none
+		lineageTag: 14982ee6-fc6a-4728-ae35-a407a80a29bd
+
+	column State
+		dataType: string
+		sourceColumn: State
+		summarizeBy: none
+		lineageTag: 8f84fec2-33c9-4a83-81de-4176f350ecc4
+
+	column 'Version Start Date'
+		dataType: dateTime
+		sourceColumn: StartDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: db989061-a753-42d2-b6ed-cad66dba9e79
+
+	column 'Version End Date'
+		dataType: dateTime
+		sourceColumn: EndDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 8d7d226c-4171-45af-b66d-caf472abf6dd
+
+	column 'Is Current Version'
+		dataType: boolean
+		sourceColumn: Active
+		summarizeBy: none
+		lineageTag: e37464f1-eaaa-4fe3-92ba-a94331d24289
+
+	partition Vendor = entity
+		mode: directLake
+		source
+			entityName: Vendor
+			schemaName: Dim
+			expressionSource: DirectLakeSource

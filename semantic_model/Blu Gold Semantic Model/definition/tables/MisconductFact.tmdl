@@ -1,0 +1,48 @@
+table 'Misconduct Fact'
+	lineageTag: 5303bcbd-f0db-41e0-b4f4-e685ac83d394
+
+	measure 'Misconduct Count' = COUNTROWS('Misconduct Fact')
+		formatString: #,##0
+		lineageTag: 8938a086-c4b8-4261-a04d-8851d427341c
+
+	column EmployeeSK
+		dataType: int64
+		isHidden
+		sourceColumn: EmployeeSK
+		summarizeBy: none
+		lineageTag: 769d39a7-9cf6-45f7-a2bc-824cec7c09e8
+
+	column StoreSK
+		dataType: int64
+		isHidden
+		sourceColumn: StoreSK
+		summarizeBy: none
+		lineageTag: a31bd8ad-c18c-4d01-ac49-b5c3880b9667
+
+	column MisconductDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: MisconductDateSK
+		summarizeBy: none
+		lineageTag: 40be6718-6c3c-4b76-b5af-d8cfc16ce5cd
+
+	column MisconductSK
+		dataType: int64
+		isHidden
+		sourceColumn: MisconductSK
+		summarizeBy: none
+		lineageTag: 45b97251-f233-42de-9868-21a93dddaa59
+
+	column DecisionSK
+		dataType: int64
+		isHidden
+		sourceColumn: DecisionSK
+		summarizeBy: none
+		lineageTag: cde469c6-ed7d-4fcb-9916-6e34d194b88f
+
+	partition 'Misconduct Fact' = entity
+		mode: directLake
+		source
+			entityName: MisconductFact
+			schemaName: Fact
+			expressionSource: DirectLakeSource

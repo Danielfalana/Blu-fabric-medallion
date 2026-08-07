@@ -1,0 +1,50 @@
+table Promotion
+	lineageTag: 4dcb6b9a-7d88-4ce5-b738-fe2f185efa31
+
+	column PromotionSK
+		dataType: int64
+		isHidden
+		sourceColumn: PromotionSK
+		summarizeBy: none
+		lineageTag: 14832e4c-2852-4d59-9b9f-271306af1cbf
+
+	column PromotionID
+		dataType: int64
+		isHidden
+		sourceColumn: PromotionID
+		summarizeBy: none
+		lineageTag: d4efeaa0-d7d0-4abe-b64f-a8d0d941ebdc
+
+	column Promotion
+		dataType: string
+		sourceColumn: Promotion
+		summarizeBy: none
+		lineageTag: 4e74c499-e39e-4226-a737-b4aac2394304
+
+	column 'Promo Start Date'
+		dataType: dateTime
+		sourceColumn: PromoStartDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 3be3a775-6c24-41c1-a923-6f5535b23b3c
+
+	column 'Promo End Date'
+		dataType: dateTime
+		sourceColumn: PromoEndDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: e96f6a01-5f97-4d9f-aa7c-0abf48b5e30c
+
+	column 'Discount Percent'
+		dataType: double
+		sourceColumn: DiscountPercent
+		summarizeBy: none
+		formatString: 0.00%
+		lineageTag: a514e82c-efdc-4833-a7e0-a241a77cb0a2
+
+	partition Promotion = entity
+		mode: directLake
+		source
+			entityName: Promotion
+			schemaName: Dim
+			expressionSource: DirectLakeSource

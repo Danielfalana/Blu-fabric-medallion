@@ -1,0 +1,81 @@
+table Date
+	lineageTag: 0dbe0e88-1f62-41a1-b734-250dce050266
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		sourceColumn: DateKey
+		summarizeBy: none
+		lineageTag: 305bbfa3-2870-45d2-b89b-92389723c2cd
+
+	column Date
+		dataType: dateTime
+		sourceColumn: Date
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 4fdba1dc-42cd-4a86-aac3-1d96f439bc5e
+
+	column Day
+		dataType: int64
+		isHidden
+		sourceColumn: Day
+		summarizeBy: none
+		lineageTag: ec4e2372-982a-4ec3-b8a5-9f93826169ac
+
+	column 'Day Name'
+		dataType: string
+		sourceColumn: DayName
+		summarizeBy: none
+		lineageTag: 62cf496f-6e8f-452e-9443-8606af30ec0a
+
+	column Weekday
+		dataType: int64
+		isHidden
+		sourceColumn: Weekday
+		summarizeBy: none
+		lineageTag: 375d00ae-62c5-428b-ac8a-6bc16c25a0a3
+
+	column 'Week Number'
+		dataType: int64
+		sourceColumn: WeekNumber
+		summarizeBy: none
+		lineageTag: 48bb91a5-4e02-433f-9d73-34bde7bbd4dd
+
+	column 'Weekend Or Weekday'
+		dataType: string
+		sourceColumn: WeekendOrWeekday
+		summarizeBy: none
+		lineageTag: 2390da70-3ef4-4521-9e3e-6019b7b28e2f
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		sourceColumn: MonthNumber
+		summarizeBy: none
+		lineageTag: 4eef1954-6db3-40b8-929c-f565e8c005dc
+
+	column 'Month Name'
+		dataType: string
+		sourceColumn: MonthName
+		summarizeBy: none
+		lineageTag: 66f09425-ef6c-45c8-8a01-50d5ea75f76f
+
+	column Quarter
+		dataType: string
+		sourceColumn: Quarter
+		summarizeBy: none
+		lineageTag: 56734fa3-7050-4b4a-abbf-36cd4d833cb1
+
+	column Year
+		dataType: int64
+		sourceColumn: Year
+		summarizeBy: none
+		lineageTag: 8e7e82ac-1c75-4265-8f48-93582ccabd68
+
+	partition Date = entity
+		mode: directLake
+		source
+			entityName: Date
+			schemaName: Dim
+			expressionSource: DirectLakeSource

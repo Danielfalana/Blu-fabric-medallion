@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+ref table Store
+ref table Product
+ref table Promotion
+ref table 'POS Channel'
+ref table Customer
+ref table Vendor
+ref table Employee
+ref table 'Absent Category'
+ref table Decision
+ref table Misconduct
+ref table Date
+ref table Time
+ref table 'Sales Transaction'
+ref table 'Purchase Transaction'
+ref table 'Absent Fact'
+ref table 'Misconduct Fact'
+ref table 'Overtime Fact'
+ref expression DirectLakeSource

@@ -1,0 +1,80 @@
+table Employee
+	lineageTag: d6fd1764-af3b-4fe5-b502-8d8bfb41e79b
+
+	measure 'Total Employee Versions' = COUNTROWS(Employee)
+		formatString: #,##0
+		lineageTag: f2860974-45b7-402c-9a9d-b1d6002d3f1b
+
+	measure 'Distinct Employees' = DISTINCTCOUNT(Employee[EmployeeID])
+		formatString: #,##0
+		lineageTag: fcdb94cc-84c1-4c0e-a30a-8c08630f4bb2
+
+	measure 'Employee Attribute Changes' = [Total Employee Versions] - [Distinct Employees]
+		formatString: #,##0
+		lineageTag: 27f0112b-c944-4f31-8258-deff3b3b73cc
+
+	column EmployeeSK
+		dataType: int64
+		isHidden
+		sourceColumn: EmployeeSK
+		summarizeBy: none
+		lineageTag: c356bb2d-879b-4786-9ce4-8f6a2aa263b1
+
+	column EmployeeID
+		dataType: int64
+		isHidden
+		sourceColumn: EmployeeID
+		summarizeBy: none
+		lineageTag: 0efd4b5f-d562-46e2-8390-67bcc6cfe89b
+
+	column 'Employee No'
+		dataType: string
+		sourceColumn: EmployeeNo
+		summarizeBy: none
+		lineageTag: 73776fe1-21fd-42c7-9c19-c766605ebd93
+
+	column 'Employee Name'
+		dataType: string
+		sourceColumn: EmployeeName
+		summarizeBy: none
+		lineageTag: b439e872-a6a6-471f-b124-707fdba6e57f
+
+	column 'Date of Birth'
+		dataType: dateTime
+		sourceColumn: DOB
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 1d9bbef8-a1b3-4dde-b5d4-17142ffb0198
+
+	column 'Marital Status'
+		dataType: string
+		sourceColumn: MaritalStatus
+		summarizeBy: none
+		lineageTag: a3e11967-35c0-484b-8ffb-c4b0ee134457
+
+	column 'Version Start Date'
+		dataType: dateTime
+		sourceColumn: StartDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: cd6c9c67-c06e-4509-a0cf-9651fe17cad9
+
+	column 'Version End Date'
+		dataType: dateTime
+		sourceColumn: EndDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 244226e6-2199-4bf7-8f89-7a6c08dacad7
+
+	column 'Is Current Version'
+		dataType: boolean
+		sourceColumn: Active
+		summarizeBy: none
+		lineageTag: 64376ab2-f3a9-4d49-ba1b-1c838d56aca5
+
+	partition Employee = entity
+		mode: directLake
+		source
+			entityName: Employee
+			schemaName: Dim
+			expressionSource: DirectLakeSource

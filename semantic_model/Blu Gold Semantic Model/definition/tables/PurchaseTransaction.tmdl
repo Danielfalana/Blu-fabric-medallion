@@ -1,0 +1,167 @@
+table 'Purchase Transaction'
+	lineageTag: 1e5f7c07-0af2-4bd9-bd31-557d69dfa2d4
+
+	measure 'Total Purchase Quantity' = SUM('Purchase Transaction'[Quantity])
+		formatString: #,##0
+		lineageTag: 593f3e5a-75e3-4ed8-b9f7-bfdaab4ff675
+
+	measure 'Total Purchase Cost' = SUM('Purchase Transaction'[Line Amount])
+		formatString: $#,##0.00
+		lineageTag: 4863445a-701d-467c-9ef7-8b034899c04c
+
+	measure 'Total Purchase Tax' = SUM('Purchase Transaction'[Tax Amount])
+		formatString: $#,##0.00
+		lineageTag: 04c2eb8d-14b7-4d3a-b0a9-3eec74872882
+
+	measure 'Purchase Transaction Count' = DISTINCTCOUNT('Purchase Transaction'[TransactionID])
+		formatString: #,##0
+		lineageTag: 7d7b8595-1567-496e-84be-5e0d2b86077a
+
+	measure 'Avg Delivery Days' = AVERAGEX('Purchase Transaction', VAR OrderDt = LOOKUPVALUE('Date'[Date], 'Date'[DateKey], 'Purchase Transaction'[OrderDateSK]) VAR DeliveryDt = LOOKUPVALUE('Date'[Date], 'Date'[DateKey], 'Purchase Transaction'[DeliveryDateSK]) RETURN DATEDIFF(OrderDt, DeliveryDt, DAY))
+		formatString: 0.00
+		lineageTag: 55923a17-ea71-4555-b704-cebd8e491fde
+
+	measure 'Total Production Cost' = [Total Purchase Cost]
+		formatString: $#,##0.00
+		lineageTag: af00c153-3ce5-45c6-aac1-e3acf8d2a260
+
+	measure 'Marginal Production Cost' = [Total Purchase Cost] + [Total Purchase Tax]
+		formatString: $#,##0.00
+		lineageTag: 3aab756a-593e-4626-8c0d-2c8169e613fd
+
+	measure 'Cost YoY' = [Total Purchase Cost] - CALCULATE([Total Purchase Cost], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: $#,##0.00
+		lineageTag: 3176f0e5-32af-4f9b-ba55-2ab70aea15df
+
+	measure 'Cost QoQ' = [Total Purchase Cost] - CALCULATE([Total Purchase Cost], DATEADD('Date'[Date], -1, QUARTER))
+		formatString: $#,##0.00
+		lineageTag: 9ecd093a-cc3f-4f3c-aae8-d2e2690aaf14
+
+	measure 'Cost MoM' = [Total Purchase Cost] - CALCULATE([Total Purchase Cost], DATEADD('Date'[Date], -1, MONTH))
+		formatString: $#,##0.00
+		lineageTag: f3c4ae4b-bfd7-49ed-a341-e61cb560855e
+
+	column TransactionID
+		dataType: int64
+		isHidden
+		sourceColumn: TransactionID
+		summarizeBy: none
+		lineageTag: 21851388-2464-40c2-bcf6-212f22913256
+
+	column TransactionNO
+		dataType: string
+		isHidden
+		sourceColumn: TransactionNO
+		summarizeBy: none
+		lineageTag: b3dd3790-f70f-41d9-9ebd-fe246e68a445
+
+	column TransactionDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: TransactionDateSK
+		summarizeBy: none
+		lineageTag: fe3fecf6-ec08-4194-9779-49554dd5c24c
+
+	column TransactionHourSK
+		dataType: int64
+		isHidden
+		sourceColumn: TransactionHourSK
+		summarizeBy: none
+		lineageTag: 3c5be603-fc97-43c1-a022-0d424985d179
+
+	column OrderDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: OrderDateSK
+		summarizeBy: none
+		lineageTag: b1fe0ae4-9c06-4474-8106-b29a4eac12e6
+
+	column OrderHourSK
+		dataType: int64
+		isHidden
+		sourceColumn: OrderHourSK
+		summarizeBy: none
+		lineageTag: 0bdf7f9c-86c9-455a-8415-94e2bb885f5d
+
+	column DeliveryDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: DeliveryDateSK
+		summarizeBy: none
+		lineageTag: e3c216c5-5d5a-43b0-bd43-4c5a14ad739d
+
+	column DeliveryHourSK
+		dataType: int64
+		isHidden
+		sourceColumn: DeliveryHourSK
+		summarizeBy: none
+		lineageTag: c3aaa12f-8c91-47c2-a3f1-5d1ab0f1e47a
+
+	column ShipDateSK
+		dataType: int64
+		isHidden
+		sourceColumn: ShipDateSK
+		summarizeBy: none
+		lineageTag: b72dfd59-56ac-41c9-93c3-c86c1f2b7343
+
+	column ShipHourSK
+		dataType: int64
+		isHidden
+		sourceColumn: ShipHourSK
+		summarizeBy: none
+		lineageTag: 5c0b8095-849b-493f-94d2-339019f06614
+
+	column VendorSK
+		dataType: int64
+		isHidden
+		sourceColumn: VendorSK
+		summarizeBy: none
+		lineageTag: 1afef36f-6d7e-4721-81f7-e40e38167439
+
+	column EmployeeSK
+		dataType: int64
+		isHidden
+		sourceColumn: EmployeeSK
+		summarizeBy: none
+		lineageTag: 32e9c30d-39f6-49e2-b9a0-c742b37856eb
+
+	column ProductSK
+		dataType: int64
+		isHidden
+		sourceColumn: ProductSK
+		summarizeBy: none
+		lineageTag: edd0bc58-4d05-4135-93ab-436142530eb0
+
+	column StoreSK
+		dataType: int64
+		isHidden
+		sourceColumn: StoreSK
+		summarizeBy: none
+		lineageTag: 380ae3f1-f2f0-48b1-9b9e-6c5447d05293
+
+	column Quantity
+		dataType: int64
+		sourceColumn: Quantity
+		summarizeBy: none
+		lineageTag: 6bc96a08-fd5b-481b-b9ed-b8ff6c424749
+
+	column 'Tax Amount'
+		dataType: double
+		sourceColumn: TaxAmount
+		summarizeBy: none
+		formatString: $#,##0.00
+		lineageTag: 555068ef-9f11-4ef3-90f7-5dbd55948dd6
+
+	column 'Line Amount'
+		dataType: double
+		sourceColumn: LineAmount
+		summarizeBy: none
+		formatString: $#,##0.00
+		lineageTag: a6fb4b77-5112-4354-a489-58991c04ab5a
+
+	partition 'Purchase Transaction' = entity
+		mode: directLake
+		source
+			entityName: PurchaseTransaction
+			schemaName: Fact
+			expressionSource: DirectLakeSource

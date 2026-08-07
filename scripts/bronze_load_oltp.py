@@ -34,6 +34,13 @@ SQL_LOGIN = "svc_tesca_fabric_reader"
 TABLES = [
     "Store", "Product", "Promotion", "POSChannel", "Customer",
     "Vendor", "Employee", "SalesTransaction", "PurchaseTransaction",
+    # Normalized lookup tables - joined into the above via FK in the OLTP schema
+    # (City/State under Store/Customer/Vendor, Department under Product,
+    # PromotionType under Promotion, MaritalStatus under Employee). Missed in the
+    # original Phase 3 load because they don't appear as their own row in the STTM
+    # (the STTM lists target dimensions, not every source table) - confirmed via
+    # a live INFORMATION_SCHEMA.TABLES query against Tesca_ProjOLTP, not assumed.
+    "City", "State", "Department", "PromotionType", "MaritalStatus",
 ]
 
 

@@ -1,0 +1,68 @@
+table Product
+	lineageTag: b7a37fe2-b3f6-4c7b-bbdb-54217f4ac58c
+
+	column ProductSK
+		dataType: int64
+		isHidden
+		sourceColumn: ProductSK
+		summarizeBy: none
+		lineageTag: bda07135-38f9-42a2-a6c3-9837fe62d4b2
+
+	column ProductID
+		dataType: int64
+		isHidden
+		sourceColumn: ProductID
+		summarizeBy: none
+		lineageTag: 1e9b60e8-e07c-4cbb-9a97-78f58e0e8561
+
+	column Product
+		dataType: string
+		sourceColumn: Product
+		summarizeBy: none
+		lineageTag: d49ad39a-429f-449b-8817-48c38e90c6db
+
+	column 'Product Number'
+		dataType: string
+		sourceColumn: ProductNumber
+		summarizeBy: none
+		lineageTag: f4aae800-7c2b-4527-a54f-a77601b1b6a1
+
+	column 'Unit Price'
+		dataType: double
+		sourceColumn: UnitPrice
+		summarizeBy: none
+		formatString: $#,##0.00
+		lineageTag: bf4faf68-b079-447e-b549-2607f6909c5a
+
+	column Department
+		dataType: string
+		sourceColumn: Department
+		summarizeBy: none
+		lineageTag: 463828ef-9dfd-4106-9418-604272d1e164
+
+	column 'Version Start Date'
+		dataType: dateTime
+		sourceColumn: StartDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 98f88137-cada-4bed-bf86-bd22b8f48caa
+
+	column 'Version End Date'
+		dataType: dateTime
+		sourceColumn: EndDate
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		lineageTag: 330f18cb-90b6-4377-9d6b-91532542fdc3
+
+	column 'Is Current Version'
+		dataType: boolean
+		sourceColumn: Active
+		summarizeBy: none
+		lineageTag: a64e08de-ee58-4464-b545-d6a01b5b9c83
+
+	partition Product = entity
+		mode: directLake
+		source
+			entityName: Product
+			schemaName: Dim
+			expressionSource: DirectLakeSource
