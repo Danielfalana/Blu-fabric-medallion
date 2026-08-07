@@ -107,15 +107,6 @@ A native **Fabric Data Pipeline** (`Nightly Silver-Gold Refresh`) chains `silver
 
 Bronze is intentionally left out of the nightly schedule. It's a one-time historical load (the dataset already spans 2017 to 2027), not a daily trickle from a live source, so running it every night wouldn't actually accomplish anything.
 
-## Standing rules this project enforced
-
-A few rules got established the hard way, and I applied them consistently for the rest of the build:
-
-1. **Confirm against the live system, not the design document.** The STTM and Bus Matrix describe intent, not a guaranteed-complete inventory. I only found the missing lookup tables and the `Store.StateID` conflict by querying live data.
-2. **Nothing outside Fabric moves or transforms data without a documented, real blocker.** Bronze's gateway failure is that blocker. Silver and Gold don't have one, so they run as native Fabric Notebooks even where prototyping locally would have been faster.
-3. **Never hard-delete anything, cloud or local.** Superseded items get flagged for me to remove myself, not deleted on the spot.
-4. **Verify, don't trust a "Completed" status.** I re-checked row counts, NULL-key checks, and idempotency live after nearly every build step in this repo. Several real bugs, like doubled HR fact rows, a `re.sub` that silently corrupted a generated notebook, and an `EndDate` ordering bug, were only ever caught this way.
-
 ## Tech stack
 
 | Layer | Technology |
