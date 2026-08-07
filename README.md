@@ -1,4 +1,4 @@
-# Blu Fabric Medallion
+# Blu Fabric Medallion: Built with an AI Coding Agent
 
 **A Microsoft Fabric Medallion analytics platform, built end-to-end for a fictional 830-store grocery chain. I designed and orchestrated it using an AI coding agent (Claude Code), and every architectural decision, data-quality finding, and correction happened under my own review.**
 
